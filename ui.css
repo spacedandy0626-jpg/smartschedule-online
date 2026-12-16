@@ -1,0 +1,73 @@
+:root { color-scheme: light; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    button, select, input { font: inherit; }
+    .field { width:100%; border:1px solid #dedbd4; background:#fff; border-radius:10px; padding:10px 12px; color:#292923; outline:none; }
+    .field:focus { border-color:#647b68; box-shadow:0 0 0 3px #647b681c; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid #dedbd4; border-radius:10px; padding:9px 13px; background:#fff; color:#373a34; font-size:13px; font-weight:600; transition:.15s; }
+    .btn:hover { background:#f5f3ee; }
+    .btn:disabled { opacity:.5; cursor:not-allowed; }
+    .btn-primary { background:#344d3c; border-color:#344d3c; color:#fff; }
+    .btn-primary:hover { background:#293e30; }
+    .btn-soft { background:#eef1eb; border-color:#e1e7df; color:#344d3c; }
+    .day-btn { border:1px solid #e2dfd8; padding:8px 14px; border-radius:999px; color:#6a6b63; background:#fff; font-size:13px; font-weight:600; }
+    .day-btn.active { background:#344d3c; color:#fff; border-color:#344d3c; }
+    .schedule-wrap { overflow:auto; }
+    table.timetable { width:100%; min-width:760px; border-collapse:separate; border-spacing:0; table-layout:fixed; }
+    .timetable th { background:#f4f3ee; color:#6b6b61; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:12px 8px; border-bottom:1px solid #e9e6df; }
+    .timetable th:first-child { width:84px; }
+    .timetable td { height:104px; padding:7px; vertical-align:top; border-bottom:1px solid #eeece6; border-right:1px solid #eeece6; background:#fff; }
+    .timetable td:first-child { background:#faf9f6; border-left:0; text-align:center; color:#74746c; font-size:12px; }
+    .timetable tr:last-child td { border-bottom:0; }
+    .timetable td:last-child, .timetable th:last-child { border-right:0; }
+    .slot-card { border:1px solid #dfe7dc; border-left:3px solid #607a64; background:#f3f6f0; border-radius:8px; padding:8px; margin-bottom:6px; font-size:12px; cursor:grab; }
+    .slot-card.locked { border-color:#eadfc8; border-left-color:#b48a4a; background:#faf6ed; cursor:not-allowed; }
+    .slot-card.bad { border-color:#e6b9b2; border-left-color:#b85d50; background:#fbefed; }
+    .timetable td.drop { background:#eef5ed; outline:2px dashed #78927a; outline-offset:-4px; }
+    .timetable td.no { background:#fbefed; outline:2px dashed #bd6b60; outline-offset:-4px; }
+    .notice { padding:11px 14px; border-radius:10px; font-size:13px; margin-bottom:16px; white-space:normal; }
+    .notice.err { color:#963f36; background:#fbefed; border:1px solid #f0d4d0; }
+    .notice.ok { color:#385b40; background:#eff4ed; border:1px solid #dce8d9; }
+    .hide { display:none !important; }
+    @media (max-width:640px) {
+      .timetable td { height:92px; padding:5px; }
+      .slot-card { padding:6px; }
+    }
+    .pbanner{position:relative;overflow:hidden;border-radius:16px}
+    .ptrack{display:flex;transition:transform .5s ease}
+    .pslide{flex:0 0 100%;padding:22px 64px 34px 26px;min-height:116px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+    .pdots button{width:7px;height:7px;border-radius:99px;background:#ffffff80;border:0;padding:0;transition:.2s}
+    .pdots button.on{width:20px;background:#fff}
+    .pnav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:99px;border:0;background:#ffffff26;color:#fff;font-size:20px;line-height:1}
+    .pnav:hover{background:#ffffff40}
+    .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+    .cal-h{background:#f4f3ee;color:#6b6b61;font-size:11px;font-weight:700;text-align:center;padding:10px 4px;border-bottom:1px solid #e9e6df}
+    .cal-d{min-height:96px;padding:6px;text-align:left;background:#fff;border:0;border-right:1px solid #eeece6;border-bottom:1px solid #eeece6;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0}
+    .cal-d:hover{background:#f7f9f5}
+    .cal-d.out{background:#faf9f6;color:#b3b2a8}
+    .cal-d.sel{outline:2px solid #344d3c;outline-offset:-2px;background:#f3f6f0}
+    .cal-d .num{width:24px;height:24px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+    .cal-d.today .num{background:#344d3c;color:#fff}
+    .chip{display:block;font-size:10.5px;line-height:1.3;padding:2px 5px;border-radius:5px;background:#e6eee3;color:#344d3c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .more{font-size:10.5px;color:#85847b;padding-left:4px}
+    .cact{font-size:11px;font-weight:600;color:#6b705f}
+    .cact:hover{color:#344d3c;text-decoration:underline}
+    .modal-bg{position:fixed;inset:0;background:#2929234d;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+    @media (max-width:640px){.cal-d{min-height:64px;padding:4px}.chip{display:none}.pslide{padding-right:56px}}
+    @media (prefers-reduced-motion:reduce){.ptrack{transition:none}}
+  
+.task-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1px solid #ddd;padding-bottom:12px}
+.task-nav button{padding:11px 16px;border-radius:7px;border:1px solid #d8ddd8;background:white;font-weight:600;color:#344d3c}
+.task-nav button.active{background:#344d3c;color:white;border-color:#344d3c}
+.steps{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps section{border:1px solid #e3e5df;border-radius:10px;padding:18px;background:#fafbf9}
+.steps h2{font-size:18px;font-weight:700;margin-bottom:8px}
+.steps p,.steps label{font-size:14px;display:block;line-height:1.6;margin:8px 0 12px;color:#555c52}
+.steps .btn{margin:4px 0}
+.advanced{margin-top:14px;border-top:1px solid #dadfd8;padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+.schedule-status{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px;padding:12px 16px;border:1px solid #dce3da;border-radius:9px;background:#fff}
+.schedule-status b{margin-right:auto}
+.slot-card{font-size:13px;cursor:default}.slot-card[draggable=true]{cursor:grab}
+.ss-tabs .btn{font-size:14px}.ss-table td,.ss-table th{font-size:13px}
+.modal-bg>div{max-height:90vh;overflow:auto}
+@media(max-width:640px){.task-nav button{flex:1 0 42%;text-align:center}.schedule-status b{flex-basis:100%}.steps{grid-template-columns:1fr}}
