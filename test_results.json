@@ -1,0 +1,442 @@
+{
+  "scope": "Түр SQLite, зохиомол 19 ангийн өгөгдөл, API автомат туршилт",
+  "passed": 60,
+  "total": 60,
+  "generation": {
+    "classes": 19,
+    "periods": 229,
+    "conflicts": 0,
+    "seconds": 5.0,
+    "score": 103,
+    "teacher_fatigue": 0,
+    "teacher_windows": 5,
+    "student_windows": 0
+  },
+  "tests": [
+    {
+      "id": "TC-16a",
+      "name": "Буруу нууц үг",
+      "expected": "401",
+      "actual": "401",
+      "passed": true
+    },
+    {
+      "id": "TC-16b",
+      "name": "Нэвтрээгүй хүсэлт",
+      "expected": "401",
+      "actual": "401",
+      "passed": true
+    },
+    {
+      "id": "TC-16c",
+      "name": "Оюутан засах эрхгүй",
+      "expected": "403",
+      "actual": "403",
+      "passed": true
+    },
+    {
+      "id": "A-01",
+      "name": "19 анги ба 30 цагийн нүд",
+      "expected": "19/30",
+      "actual": "19/30",
+      "passed": true
+    },
+    {
+      "id": "A-02",
+      "name": "teachers бүртгэх",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-04",
+      "name": "rooms бүртгэх",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "A-02",
+      "name": "subjects бүртгэх",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "A-02",
+      "name": "groups бүртгэх",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-03",
+      "name": "Багшийн боломжгүй цаг",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "A-03",
+      "name": "Сургалтын төлөвлөгөө нэмэх",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-01",
+      "name": "Хичээл бүртгэх",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-05",
+      "name": "Давхцал хориглох",
+      "expected": "409",
+      "actual": "409",
+      "passed": true
+    },
+    {
+      "id": "TC-06",
+      "name": "Давхцал хориглох",
+      "expected": "409",
+      "actual": "409",
+      "passed": true
+    },
+    {
+      "id": "TC-07",
+      "name": "Давхцал хориглох",
+      "expected": "409",
+      "actual": "409",
+      "passed": true
+    },
+    {
+      "id": "TC-09",
+      "name": "Боломжгүй цаг",
+      "expected": "409",
+      "actual": "409",
+      "passed": true
+    },
+    {
+      "id": "TC-08",
+      "name": "Жижиг танхим бүртгэх",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-08",
+      "name": "Багтаамж шалгах",
+      "expected": "409",
+      "actual": "409",
+      "passed": true
+    },
+    {
+      "id": "A-04",
+      "name": "Танхимын төрөл шалгах",
+      "expected": "409",
+      "actual": "409",
+      "passed": true
+    },
+    {
+      "id": "TC-10",
+      "name": "Урьдчилсан шалгалт",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-10",
+      "name": "Шалтгаан",
+      "expected": "TEACHER_UNAVAILABLE",
+      "actual": "[{'code': 'TEACHER_UNAVAILABLE', 'message': 'Тест багш энэ цагт боломжгүй.'}]",
+      "passed": true
+    },
+    {
+      "id": "TC-02",
+      "name": "Хичээл засах",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-02",
+      "name": "Хичээл устгах",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "A-05",
+      "name": "Түгжих",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "A-06",
+      "name": "Түгжсэн хичээл засах",
+      "expected": "409",
+      "actual": "409",
+      "passed": true
+    },
+    {
+      "id": "A-07",
+      "name": "Түгжсэн хичээл устгах",
+      "expected": "409",
+      "actual": "409",
+      "passed": true
+    },
+    {
+      "id": "TC-12",
+      "name": "19 ангийн автомат хуваарь",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-12",
+      "name": "Бүх пар байршуулсан, 0 зөрчил",
+      "expected": "229/0",
+      "actual": "229/0",
+      "passed": true
+    },
+    {
+      "id": "A-08",
+      "name": "Түгжээ хадгалсан",
+      "expected": "True",
+      "actual": "True",
+      "passed": true
+    },
+    {
+      "id": "TC-11",
+      "name": "Багшийн пар, дараалал, цонх, ядралт",
+      "expected": "5/4/1/2",
+      "actual": "5/4/1/2",
+      "passed": true
+    },
+    {
+      "id": "TC-16",
+      "name": "Оюутан ноорог харахгүй",
+      "expected": "404",
+      "actual": "404",
+      "passed": true
+    },
+    {
+      "id": "TC-14",
+      "name": "Нийтлэх",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-13",
+      "name": "teacher хуваарь харах",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-16",
+      "name": "teacher зөвхөн өөрийн хуваарь",
+      "expected": "True",
+      "actual": "True",
+      "passed": true
+    },
+    {
+      "id": "TC-14",
+      "name": "teacher мэдэгдэл",
+      "expected": "True",
+      "actual": "True",
+      "passed": true
+    },
+    {
+      "id": "A-09",
+      "name": "Мэдэгдэл унших",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-13",
+      "name": "student хуваарь харах",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-16",
+      "name": "student зөвхөн өөрийн хуваарь",
+      "expected": "True",
+      "actual": "True",
+      "passed": true
+    },
+    {
+      "id": "TC-14",
+      "name": "student мэдэгдэл",
+      "expected": "True",
+      "actual": "True",
+      "passed": true
+    },
+    {
+      "id": "A-09",
+      "name": "Мэдэгдэл унших",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "A-10",
+      "name": "Нийтэлсэн хуваарь өөрчлөх хориг",
+      "expected": "409",
+      "actual": "409",
+      "passed": true
+    },
+    {
+      "id": "TC-15",
+      "name": "Өмнөх хувилбар сэргээх",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-15",
+      "name": "Хуулбарын пар",
+      "expected": "ижил",
+      "actual": "229",
+      "passed": true
+    },
+    {
+      "id": "A-11",
+      "name": "xlsx экспорт",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "A-11",
+      "name": "xlsx файл",
+      "expected": "b'PK'",
+      "actual": "b'PK'",
+      "passed": true
+    },
+    {
+      "id": "A-11",
+      "name": "pdf экспорт",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "A-11",
+      "name": "pdf файл",
+      "expected": "b'%PDF'",
+      "actual": "b'%PDF'",
+      "passed": true
+    },
+    {
+      "id": "A-12",
+      "name": "Давхцалтай Excel бүхэлд нь татгалзах",
+      "expected": "409",
+      "actual": "409",
+      "passed": true
+    },
+    {
+      "id": "A-13",
+      "name": "Зөв Excel импорт",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "A-14",
+      "name": "Зөрчилтэй ноорог нийтлэхгүй",
+      "expected": "409",
+      "actual": "409",
+      "passed": true
+    },
+    {
+      "id": "TC-17",
+      "name": "229 пар дээр урьдчилсан шалгалт < 2 сек",
+      "expected": "<2",
+      "actual": "0.0099",
+      "passed": true
+    },
+    {
+      "id": "TC-18",
+      "name": "Нууц үг хэштэй",
+      "expected": "True",
+      "actual": "True",
+      "passed": true
+    },
+    {
+      "id": "TC-19",
+      "name": "Утас, хаяг, регистр хадгалахгүй",
+      "expected": "True",
+      "actual": "['name', 'max_day', 'max_week', 'name', 'size', 'id', 'username', 'pw', 'name', 'role', 'teacher_name', 'group_name']",
+      "passed": true
+    },
+    {
+      "id": "TC-20",
+      "name": "Дахин DB холболтоор унших",
+      "expected": "229",
+      "actual": "229",
+      "passed": true
+    },
+    {
+      "id": "TC-23",
+      "name": "Босго тохиргоо",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "TC-23",
+      "name": "Босго хадгалагдсан",
+      "expected": "2",
+      "actual": "2",
+      "passed": true
+    },
+    {
+      "id": "A-15",
+      "name": "Үйлдлийн түүх",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "A-16",
+      "name": "Админ нөөцлөлт",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "A-17",
+      "name": "Менежерт backup хориглох",
+      "expected": "403",
+      "actual": "403",
+      "passed": true
+    },
+    {
+      "id": "A-18",
+      "name": "Хэрэглэгч бүртгэх",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    },
+    {
+      "id": "A-19",
+      "name": "CSS локал ажиллах",
+      "expected": "200",
+      "actual": "200",
+      "passed": true
+    }
+  ],
+  "manual_pending": [
+    "TC-21: гурван бодит хэрэглэгчийн 10 минутын туршилт",
+    "TC-22: Chrome, Edge, бодит утасны UI шалгалт хүлээгдэж буй",
+    "TC-20: сургуулийн тогтмол нөөцлөлтийн үйл ажиллагаа"
+  ]
+}

@@ -1,0 +1,4 @@
+SmartSchedule Online v1.2 — эхлээд DEPLOY_GUIDE.md уншина.
+Хурдан байршуулалтын бүтэц: Vercel дээр frontend + FastAPI, Neon дээр PostgreSQL.
+Өмнөх локал хувилбар хэвээрээ үлдэнэ. Энэ багцыг шинэ GitHub repository руу оруулна.
+Vercel-д бодитоор байршуулж шалгаагүй. DATABASE_URL болон хувийн нууц үгийг өөрөө Vercel дээр нэмнэ.

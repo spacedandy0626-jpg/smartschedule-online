@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartSchedule · Хичээлийн хуваарь</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/ui.css">
+</head>
+<body class="min-h-screen bg-[#f6f5f1] text-[#292923]">
+  <div id="login" class="min-h-screen flex items-center justify-center px-5 py-10">
+    <section class="w-full max-w-md">
+      <div class="mb-8">
+        <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#344d3c] text-white font-bold tracking-tight">SS</div>
+        <p class="mt-5 text-xs font-bold uppercase tracking-[.16em] text-[#71806f]">KOOSEN · Сургалтын систем</p>
+        <h1 class="mt-2 text-3xl font-semibold tracking-tight">SmartSchedule</h1>
+        <p class="mt-2 text-sm leading-6 text-[#77776e]">Хичээлийн хуваариа нэг дороос харах, зохион байгуулах.</p>
+      </div>
+      <div class="rounded-2xl border border-[#e6e3dc] bg-white p-6 shadow-[0_12px_35px_-28px_#343b32]">
+        <h2 class="text-lg font-semibold">Нэвтрэх</h2>
+        <p class="mt-1 mb-5 text-sm text-[#85847b]">Сургуулийн бүртгэлтэй эрхээ ашиглана уу.</p>
+        <label class="mb-1.5 block text-sm font-medium" for="u">Нэвтрэх нэр</label>
+        <input class="field mb-4" id="u" autocomplete="username" placeholder="Нэвтрэх нэр">
+        <label class="mb-1.5 block text-sm font-medium" for="pw">Нууц үг</label>
+        <input class="field mb-5" id="pw" type="password" autocomplete="current-password" placeholder="Нууц үг">
+        <button class="btn btn-primary w-full py-3" onclick="login()">Нэвтрэх</button>
+        <div id="lerr" class="notice err hide mt-4 mb-0"></div>
+      </div>
+      <p class="mt-5 text-center text-xs text-[#9a998f]">ШУТИС-ийн KOOSEN Technology College</p>
+    </section>
+  </div>
+
+  <div id="app" class="hide min-h-screen">
+    <header class="border-b border-[#e8e5de] bg-white">
+      <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-4 lg:px-8">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#344d3c] text-sm font-bold text-white">SS</div>
+          <div>
+            <div class="font-semibold tracking-tight">SmartSchedule</div>
+            <div class="text-xs text-[#85847b]">Хичээлийн хуваарь</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="hidden text-right sm:block">
+            <div id="who" class="text-sm font-semibold"></div>
+            <div class="text-xs text-[#929187]">Нэвтэрсэн хэрэглэгч</div>
+          </div>
+          <button class="btn" onclick="logout()">Гарах <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-[1440px] px-5 py-7 lg:px-8 lg:py-9">
+      <div class="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[.14em] text-[#71806f]">Сургалтын алба</p>
+          <h1 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl" id="pageTitle">Хичээлийн хуваарь</h1>
+          <p id="pageHint" class="mt-2 text-sm text-[#77776e]">Ангиа сонгож хуваариа хараарай.</p>
+        </div>
+        <div class="text-xs text-[#8a897f]">KOOSEN Technology College</div>
+      </div>
+
+      <nav class="task-nav">
+<button id="navSchedule" onclick="showPage('schedule')">Хуваарь</button>
+<button id="navCreate" onclick="showPage('create')" class="hide">Хуваарь боловсруулах</button>
+<button id="navMaster" onclick="showPage('master')" class="hide">Бүртгэл</button>
+<button id="navLoad" onclick="showPage('load')" class="hide">Багшийн ачаалал</button>
+<button id="navNotices" onclick="showPage('notices')" class="hide">Мэдэгдэл</button>
+</nav><div id="msg" role="status"></div>
+
+      <section id="mgr" class="hide mb-5 rounded-2xl border border-[#e6e3dc] bg-white p-4 sm:p-5">
+        <div class="steps">
+<section><h2>1. Мэдээллээ шалгах</h2><p>Багш, анги, танхим, хичээл болон долоо хоногийн сургалтын төлөвлөгөөг шалгана.</p><p id="masterCounts"></p><button class="btn" onclick="showPage('master','curriculum')">Төлөвлөгөө шалгах</button></section>
+<section><h2>2. Хуваарь үүсгэх</h2><p>Систем боломжит цаг, танхим сонгон шинэ ноорог үүсгэнэ.</p><label>Хуваарийн нэр<input class="field" id="gname" value="Шинэ хуваарь"></label><button class="btn btn-primary" id="genbtn" onclick="generate()">Автоматаар үүсгэх</button>
+<details class="advanced"><summary>Нэмэлт сонголт</summary>
+<label>Тооцоолох хугацаа (секунд)<input class="field" id="tl" type="number" value="8" min="1" max="30"></label>
+<label>Эх мэдээлэл<select class="field" id="gensource"><option value="curriculum">Сургалтын төлөвлөгөө</option><option value="current">Сонгосон хуваарь</option></select></label>
+<label><input type="checkbox" id="keepLocks" checked> Түгжсэн хичээл хадгалах</label>
+<button class="btn" onclick="newSchedule()">Хоосон хуваарь үүсгэх</button>
+<label class="btn">Excel-ээс оруулах<input class="hidden" type="file" id="imp" accept=".xlsx" onchange="importXlsx(this)"></label>
+<button class="btn" onclick="dl('/api/import/template','import_template.xlsx')">Excel загвар татах</button>
+</details></section>
+<section><h2>3. Шалгаж, нийтлэх</h2><p>Үүссэн хуваарийг ангиар нь шалгаж, шаардлагатай бол засна. Нийтлэхэд багш, оюутанд харагдана.</p><button class="btn" onclick="showPage('schedule')">Хуваарь харах</button></section>
+</div>
+      </section>
+
+      <section id="masterPanel" class="ss-panel hide">
+        <div class="ss-head"><h2>Сургалтын бүртгэл</h2><button class="btn" onclick="showPage('create')">Хуваарь боловсруулах</button></div>
+        <p class="ss-muted">Энд жишээ өгөгдөл урьдчилан бүртгэгдсэн. Сургуулийн албан ёсны мэдээллээр солино уу.</p>
+        <div class="ss-tabs" id="masterTabs"></div><div id="masterBody"></div>
+      </section>
+      <section id="notificationPanel" class="ss-panel hide"><div class="ss-head"><h2>Мэдэгдэл</h2><button class="btn" onclick="loadNotices()">Шинэчлэх</button></div><div id="notices"></div></section>
+      <section id="scheduleTools" class="mb-5 rounded-2xl border border-[#e6e3dc] bg-white p-4 sm:p-5">
+        <div class="grid gap-4 md:grid-cols-[1fr_180px_1fr_auto] md:items-end">
+          <label class="text-xs font-semibold text-[#77776e]">Хуваарийн хувилбар
+            <select class="field mt-1.5" id="sch" onchange="loadSchedule(this.value)"></select>
+          </label>
+          <label class="text-xs font-semibold text-[#77776e]">Харах хэлбэр
+            <select class="field mt-1.5" id="mode" onchange="fillFilter();render()">
+              <option value="group">Анги</option><option value="teacher">Багш</option><option value="room">Танхим</option>
+            </select>
+          </label>
+          <label class="text-xs font-semibold text-[#77776e]">Сонголт
+            <select class="field mt-1.5" id="flt" onchange="render()"></select>
+          </label>
+          <div class="flex gap-2">
+            <button class="btn" onclick="exp('xlsx')">Excel ↓</button>
+            <button class="btn" onclick="exp('pdf')">PDF ↓</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="scheduleStatus" class="schedule-status"></div><section class="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6 hide" id="stats"></section>
+      <section class="ss-panel hide" id="loadPanel"><h2>Багшийн ачаалал ба ядралтын индекс</h2>
+        <p class="ss-muted">Ядралтын индекс нь хичээлийн хуваарийн ачааллын тооцоолол бөгөөд эмнэлгийн онош биш. Өдөрт тав тухтай пар, дараалсан парын босгыг тохиргооноос өөрчилнө.</p>
+        <div id="teacherLoad"></div><div id="groupWarnings"></div>
+      </section>
+
+      <section id="schedulePanel" class="overflow-hidden rounded-2xl border border-[#e6e3dc] bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#eeece6] px-4 py-4 sm:px-5">
+          <div>
+            <h2 class="font-semibold" id="vttl">Долоо хоногийн хуваарь</h2>
+            <p class="mt-1 text-xs text-[#85847b]" id="vhint">Нэг нүд нь тухайн өдрийн нэг пар.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-[11px] text-[#77776e]">
+            <span class="rounded-full bg-[#f3f6f0] px-2.5 py-1">● Хичээл</span>
+            <span class="rounded-full bg-[#faf6ed] px-2.5 py-1">● Түгжсэн</span>
+            <span class="rounded-full bg-[#fbefed] px-2.5 py-1">● Зөрчил</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#eeece6] px-4 py-3 sm:px-5">
+          <div class="flex gap-2">
+            <button class="day-btn active" id="vw" onclick="setView('week')">Долоо хоног</button>
+            <button class="day-btn" id="vm" onclick="setView('month')">Сар</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="btn btn-primary" id="addbtn" onclick="openEd()">+ Хичээл нэмэх</button>
+          </div>
+        </div>
+        <div id="conf" class="px-4 pt-4 sm:px-5"></div>
+        <div class="schedule-wrap" id="weekv">
+          <table class="timetable" id="grid"></table>
+        </div>
+        <div id="monthv" class="hide">
+          <div class="flex items-center justify-between gap-2 px-4 py-3 sm:px-5">
+            <div class="flex items-center gap-2">
+              <button class="btn" onclick="navMonth(-1)" aria-label="Өмнөх сар">‹</button>
+              <button class="btn" onclick="navMonth(1)" aria-label="Дараагийн сар">›</button>
+              <button class="btn" onclick="goToday()">Өнөөдөр</button>
+            </div>
+            <h3 id="mttl" class="font-semibold"></h3>
+          </div>
+          <div id="cal" class="cal border-t border-[#eeece6]"></div>
+          <div class="border-t border-[#eeece6] px-4 py-4 sm:px-5">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <h3 id="dttl" class="font-semibold"></h3>
+              <button id="dadd" class="btn" onclick="addOnDay()">+ Хичээл нэмэх</button>
+            </div>
+            <div id="dbody" class="grid gap-2"></div>
+          </div>
+        </div>
+        <div id="empty" class="hidden px-6 py-14 text-center">
+          <div class="text-2xl">▦</div>
+          <p class="mt-3 font-medium">Одоогоор хуваарь алга</p>
+          <p class="mt-1 text-sm text-[#85847b]">Хуваарь үүсгэсний дараа энд харагдана.</p>
+        </div>
+      </section>
+      <p id="editHint" class="mt-4 text-xs leading-5 text-[#8b8a80]">Менежер хичээлийн картыг чирж өөр цагт байрлуулж болно. Түгжсэн хичээлийг зөөх боломжгүй. Боломжгүй давхцал үүсэх бол систем анхааруулна.</p>
+      <footer class="mt-10 border-t border-[#e7e4dd] pt-5 text-xs text-[#9a998f]">SmartSchedule · ШУТИС-ийн KOOSEN Technology College</footer>
+    </main>
+  </div>
+
+  <div id="modal" class="modal-bg hide" onclick="if(event.target===this)closeEd()">
+    <div class="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl" role="dialog" aria-modal="true" aria-labelledby="mt">
+      <h2 id="mt" class="font-semibold"></h2>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <label class="text-xs font-semibold text-[#77776e] sm:col-span-2">Хичээлийн нэр<input class="field mt-1" id="f_sub" list="dl_s"></label>
+        <label class="text-xs font-semibold text-[#77776e]">Анги<select class="field mt-1" id="f_grp"></select></label>
+        <label class="text-xs font-semibold text-[#77776e]">Багш<input class="field mt-1" id="f_tch" list="dl_t"></label>
+        <label class="text-xs font-semibold text-[#77776e]">Танхим<input class="field mt-1" id="f_rm" list="dl_r"></label>
+        <label class="text-xs font-semibold text-[#77776e]">Өдөр<select class="field mt-1" id="f_day"></select></label>
+        <label class="text-xs font-semibold text-[#77776e] sm:col-span-2">Пар<select class="field mt-1" id="f_per"></select></label>
+      </div>
+      <datalist id="dl_s"></datalist><datalist id="dl_g"></datalist><datalist id="dl_t"></datalist><datalist id="dl_r"></datalist>
+      <div id="ferr" class="notice err hide mt-3 mb-0"></div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button class="btn" onclick="closeEd()">Болих</button>
+        <button class="btn btn-primary" onclick="saveEd()">Хадгалах</button>
+      </div>
+    </div>
+  </div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

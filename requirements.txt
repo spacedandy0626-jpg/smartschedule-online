@@ -1,0 +1,8 @@
+fastapi>=0.115,<1
+pydantic>=2.10,<3
+uvicorn
+python-multipart
+openpyxl
+reportlab
+httpx
+psycopg[binary]>=3.2,<4

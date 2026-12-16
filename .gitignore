@@ -1,0 +1,12 @@
+.secret
+*.db
+*.db-*
+__pycache__/
+.venv/
+*.pyc
+backups/
+
+.env
+.env.*
+!.env.example
+.vercel/
