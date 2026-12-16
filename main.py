@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 from fastapi import FastAPI
+app = FastAPI()
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
